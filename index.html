@@ -3,19 +3,66 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
 <title>WSR Paris · Book Club</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Roboto+Slab:wght@300;700&display=swap">
 <style>
 /* Library checkout card: deep green cloth, paper cards, stamp-red accent. */
 :root{--cloth:#1f3d33;--cloth-2:#2b5245;--paper:#fbf8f1;--ink:#1d1d1b;--muted:#6b675e;--line:#ddd6c6;--tint:#f1ece0;--stamp:#c8372d;--ok:#2f7d5b}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--cloth);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;min-height:100vh}
 .wrap{max-width:680px;margin:0 auto;padding:24px 16px 60px}
-header{color:#f3efe4;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:16px}
-header h1{font:700 clamp(28px,6vw,40px)/1.05 "Libre Caslon Text",Georgia,serif;margin:0}
-.who{font-size:14px;color:#cfd8d1}
-.who button{background:none;border:0;color:#fff;text-decoration:underline;font:inherit;cursor:pointer;padding:4px;min-height:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:6px 14px;flex-wrap:wrap;margin-bottom:18px}
+.brand{font:700 clamp(17px,4.5vw,22px)/1.2 "Libre Caslon Text",Georgia,serif;color:#f3efe4;background:none;border:0;padding:4px 0;min-height:auto;cursor:pointer;margin:0}
+#nav{display:flex;gap:14px;align-items:center;font-size:14px;flex-wrap:wrap}
+.navlink{background:none;border:0;color:#cfd8d1;font:inherit;font-weight:400;padding:8px 0;min-height:auto;text-decoration:underline;cursor:pointer}
+.navlink.strong,.navlink[aria-current="page"]{color:#fff;font-weight:600}
+.lib{position:relative;max-width:480px;margin:0 auto;aspect-ratio:1.586;border-radius:18px;overflow:hidden;background:linear-gradient(118deg,#2f6b58 0 57%,#173a30 57% 100%);box-shadow:0 12px 28px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.12);color:#f6f1e3}
+.lib .logo{position:absolute;top:18px;right:20px;display:flex;flex-direction:column;align-items:flex-end;font:13px/1.08 "Roboto Slab",Georgia,serif;letter-spacing:.06em}
+.lib .logo b{font-weight:700}.lib .logo span{font-weight:300}
+.lib .bottom{position:absolute;left:22px;right:22px;bottom:20px;display:flex;flex-direction:column;gap:10px}
+.lib .no{font:clamp(22px,6.8vw,32px)/1.1 "Roboto Slab",Georgia,serif;letter-spacing:.02em;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.lib .stats{display:flex;align-items:flex-end;gap:30px}
+.lib .stat{display:flex;flex-direction:column;gap:2px}
+.lib .stat small{font-size:12px;font-weight:800;letter-spacing:.04em;color:#e7cf8f}
+.lib .stat strong{font-size:18px;font-weight:800}
+.lib .more{margin-left:auto;width:44px;height:44px;min-height:44px;border-radius:50%;background:#fbf8f1;border:0;padding:0;display:flex;align-items:center;justify-content:center}
+.intro{color:#cfd8d1;font-size:16px;line-height:1.55;margin:22px 4px 24px}
+.due{background:var(--paper);border-radius:6px;padding:18px 18px 12px;box-shadow:0 10px 30px rgba(0,0,0,.28)}
+.due .hd{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:6px}
+.due .hd b{font:700 16px "Libre Caslon Text",Georgia,serif}
+.due .hd span{font-size:12px;color:var(--muted)}
+.due .row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.due .row:last-child{border-bottom:0}
+.due .row.soon{color:var(--muted)}
+.due .row>span:first-child{flex:1}
+.st{flex:none;font-size:12px;font-weight:800;border:2px solid;border-radius:4px;padding:2px 7px;white-space:nowrap}
+.st.vote{color:var(--stamp)}.st.suggest{color:var(--ok)}.st.closed{color:var(--ink)}
+.soonlbl{font-size:12px;white-space:nowrap}
+.cta{display:flex;flex-direction:column;gap:10px;margin-top:30px}
+.cta button{min-height:50px;font-size:16px}
+.cta .light{background:#f3efe4;color:var(--cloth);border-color:#f3efe4}
+.cta .outline{background:transparent;color:#f3efe4;border-color:#8fa79c}
+.steps{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-direction:column;gap:16px}
+.steps li{display:flex;gap:14px;align-items:flex-start}
+.steps .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--cloth);color:#fff;display:flex;align-items:center;justify-content:center;font:700 16px "Libre Caslon Text",Georgia,serif}
+.steps .n.last{background:var(--stamp)}
+.steps .tx{display:flex;flex-direction:column;gap:4px}
+.steps .tx span{font-size:14px;line-height:1.5;color:#4f4b44}
+.check{margin:4px 0 0;padding:10px 12px;list-style:none;display:flex;flex-direction:column;gap:6px;background:#fff;border:1.5px solid var(--line);border-radius:10px;font-size:14px;line-height:1.4}
+.check li{display:flex;gap:8px}.check li::before{content:"✓";color:var(--ok);font-weight:800}
+.faq{display:flex;flex-direction:column;gap:8px}
+.faq details{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:12px 14px}
+.faq summary{font-weight:600;font-size:15px;cursor:pointer}
+.faq p{margin:8px 0 0;font-size:14px;line-height:1.5;color:#4f4b44}
+.match{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:14px}
+.match p{margin:0 0 4px}
+.fine{font-size:13px;line-height:1.5;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;margin:22px 0 0}
+.marks{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.mk{font-size:12px;font-weight:600;padding:3px 9px;border-radius:6px;background:var(--tint);color:var(--muted)}
+.mk.ok{background:#e4efe9;color:var(--ok)}.mk.todo{background:#fbe9e7;color:var(--stamp)}
+.mine{color:var(--ok);font-weight:600}
 .card{background:var(--paper);border-radius:14px;padding:clamp(20px,4vw,32px);box-shadow:0 10px 30px rgba(0,0,0,.25)}
 h2{font:700 24px/1.15 "Libre Caslon Text",Georgia,serif;margin:0 0 6px}
 h3{font:700 18px/1.2 "Libre Caslon Text",Georgia,serif;margin:22px 0 10px}
@@ -34,7 +81,7 @@ button:disabled{opacity:.45;cursor:default}
 .msg.err{color:var(--stamp);background:#fbe9e7}
 .months{display:grid;gap:10px}
 .month{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);color:var(--ink);padding:14px 16px}
-.month span:first-child{font-weight:600}
+.month .top>span:first-child{font-weight:600}
 .chip{flex:none;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;white-space:nowrap}
 .c-suggest{background:#e4efe9;color:var(--ok)}.c-vote{background:#fbe9e7;color:var(--stamp)}.c-closed{background:var(--tint);color:var(--muted)}
 .books{list-style:none;margin:0;padding:0;display:grid;gap:10px}
@@ -65,7 +112,8 @@ button.book:hover{border-color:var(--cloth)}
 .bar span:last-child{white-space:nowrap;color:var(--muted)}
 .note{font-size:13px;color:var(--muted);margin-top:14px}
 .empty{color:var(--muted);font-style:italic}
-.month .mt{display:flex;flex-direction:column;gap:2px}
+.month .mt{display:flex;flex-direction:column;gap:2px;flex:1}
+.month .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .month .d{font-weight:400;font-size:13px;color:var(--muted);line-height:1.4}
 .month.soon{background:transparent;border-style:dashed;cursor:default}
 .c-upcoming{background:transparent;color:var(--muted);border:1px solid var(--line)}
@@ -84,9 +132,10 @@ details.syn p{margin:4px 0 2px;line-height:1.5}
 <body>
 <div class="wrap">
   <header>
-    <h1>WSR Paris · Book Club</h1>
-    <div class="who" id="who"></div>
+    <button class="brand" id="brand">WSR Paris · Book Club</button>
+    <nav id="nav" aria-label="Site"></nav>
   </header>
+  <section id="welcome" hidden></section>
   <main id="app" class="card" aria-live="polite"><p>Loading…</p></main>
 </div>
 
@@ -95,7 +144,9 @@ details.syn p{margin:4px 0 2px;line-height:1.5}
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzxHJeFQFX7JbeeponSXcRcex72mYLqxExDZRnDsqB7wv3JGx1B0n641aJHOufHE6aB/exec";
 
 const app = document.getElementById("app");
-const who = document.getElementById("who");
+const welcome = document.getElementById("welcome");
+const nav = document.getElementById("nav");
+function showCard() { welcome.hidden = true; app.hidden = false; }
 const S = { name: "", months: [], month: null, results: [], link: "", ranking: [] };
 try { S.name = localStorage.getItem("wsr-name") || ""; } catch (e) {}
 
@@ -129,53 +180,175 @@ function bookRow(b, opts = {}) {
 const themeBox = m => m.description ? `<div class="theme">${esc(m.description)}</div>` : "";
 const statusLabel = { suggest: "Suggestions open", vote: "Voting open", closed: "Results", upcoming: "Coming soon" };
 
-/* ---------- name ---------- */
-function renderWho() {
-  who.innerHTML = S.name ? `Hi, ${esc(S.name)} · <button id="chg">change name</button>` : "";
-  if (S.name) $("chg").onclick = viewName;
+/* ---------- navigation ---------- */
+function renderNav(current) {
+  const cur = v => current === v ? ' aria-current="page"' : "";
+  nav.innerHTML = `<button class="navlink" id="nHow"${cur("how")}>How it works</button>` +
+    (S.name
+      ? `<button class="navlink" id="nLineup"${cur("lineup")}>2027 lineup</button><button class="navlink strong" id="nOut">${esc(S.name)} · Log out</button>`
+      : `<button class="navlink strong" id="nIn"${cur("login")}>Log in</button>`);
+  $("nHow").onclick = viewHow;
+  if (S.name) { $("nLineup").onclick = () => load(); $("nOut").onclick = logout; }
+  else $("nIn").onclick = () => viewLogin();
 }
-function viewName(msg) {
-  app.innerHTML = `
-    <h2>Welcome!</h2>
-    <p class="sub">Enter your name so your suggestions and votes are counted as yours. Use the same name each time.</p>
-    <label for="nm">Your name</label>
-    <input id="nm" autocomplete="name" maxlength="60" value="${esc(S.name)}" placeholder="First name and last initial is fine">
-    ${typeof msg === "string" ? `<p class="msg err">${esc(msg)}</p>` : ""}
-    <div class="btns"><button class="primary" id="go">Continue</button></div>`;
-  $("nm").onkeydown = e => { if (e.key === "Enter") $("go").click(); };
-  $("go").onclick = () => {
-    const n = $("nm").value.trim();
-    if (!n) return viewName("Please enter your name.");
-    S.name = n; try { localStorage.setItem("wsr-name", n); } catch (e) {}
-    renderWho(); load();
+$("brand").onclick = () => (S.name ? load() : viewWelcome());
+
+/* ---------- welcome ---------- */
+async function viewWelcome() {
+  renderNav("welcome");
+  app.hidden = true; welcome.hidden = false;
+  const draw = () => {
+    const open = S.months.filter(m => m.status !== "upcoming");
+    const next = S.months.find(m => m.status === "upcoming");
+    const rows = open.concat(next ? [next] : []);
+    const stampText = { suggest: "SUGGEST", vote: "VOTE", closed: "RESULTS" };
+    const label = t => { const i = t.indexOf(": "); return i > 0 ? `<strong>${esc(t.slice(0, i))}</strong> · ${esc(t.slice(i + 2))}` : `<strong>${esc(t)}</strong>`; };
+    const list = S.loaded
+      ? (rows.length ? rows.map(m => m.status === "upcoming"
+          ? `<div class="row soon"><span>${label(m.title)}</span><span class="soonlbl">Coming soon</span></div>`
+          : `<div class="row"><span>${label(m.title)}</span><span class="st ${esc(m.status)}">${stampText[m.status] || ""}</span></div>`).join("")
+        : `<div class="row soon"><span>Nothing is open yet.</span></div>`)
+      : `<div class="row soon"><span>Loading…</span></div>`;
+    welcome.innerHTML = `
+      <div class="lib" role="img" aria-label="WSR Paris Book Club library card, 2027">
+        <div class="logo" aria-hidden="true"><b>WSR</b><span>PARIS</span><b>BOOK</b><span>CLUB</span></div>
+        <div class="bottom">
+          <span class="no">WSR-PARIS-2027</span>
+          <div class="stats">
+            <div class="stat"><small>BOOKS</small><strong>${S.months.length || 10}</strong></div>
+            <div class="stat"><small>PAGE LIMIT</small><strong>300</strong></div>
+            <button class="more" id="wMore" aria-label="How it works"><svg aria-hidden="true" width="20" height="6" viewBox="0 0 20 6"><circle cx="3" cy="3" r="2.4" fill="#1d1d1b"></circle><circle cx="10" cy="3" r="2.4" fill="#1d1d1b"></circle><circle cx="17" cy="3" r="2.4" fill="#1d1d1b"></circle></svg></button>
+          </div>
+        </div>
+      </div>
+      <p class="intro">A Paris based book club for Women in STEM.</p>
+      <div class="due">
+        <div class="hd"><b>Happening now</b><span>Date due</span></div>
+        ${list}
+      </div>
+      <div class="cta">
+        <button class="light" id="wJoin">${S.name ? "Go to the 2027 lineup" : "Join in"}</button>
+        <button class="outline" id="wHow">How it works</button>
+      </div>`;
+    $("wMore").onclick = viewHow; $("wHow").onclick = viewHow;
+    $("wJoin").onclick = () => (S.name ? load() : viewLogin());
   };
+  draw();
+  if (!S.loaded) {
+    try {
+      const data = await getJSON(`${SCRIPT_URL}?name=${encodeURIComponent(S.name)}`);
+      if (data && data.ok) { S.months = data.months; S.loaded = true; }
+    } catch (e) {}
+    if (!welcome.hidden) { if (!S.loaded) S.loaded = true; draw(); }
+  }
+}
+
+/* ---------- how it works ---------- */
+function viewHow() {
+  renderNav("how");
+  showCard(); app.innerHTML = `
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><span class="n">1</span><div class="tx"><strong>Suggest</strong><span>Add as many books as you like to any open month. Type a title or paste a Goodreads link. Each suggestion should:</span>
+        <ul class="check"><li>Fit the month's theme</li><li>Be under 300 pages (500 in July–August)</li><li>Have no gratuitous violence or gore</li></ul></div></li>
+      <li><span class="n">2</span><div class="tx"><strong>Shortlist</strong><span>The organizer filters books which don't meet suggestions, finalizing the shortlist for voting.</span></div></li>
+      <li><span class="n">3</span><div class="tx"><strong>Rank</strong><span>Members vote by ranking every book in the shortlist from order, from the one you most want to read to the one you least.</span></div></li>
+      <li><span class="n last">4</span><div class="tx"><strong>Results</strong><span>When voting closes, the votes are counted and the winning book shows here.</span></div></li>
+    </ol>
+    <h3>Questions</h3>
+    <div class="faq">
+      <details open><summary>How are the votes counted?</summary><p>Each round, your vote goes to your highest-ranked book still in the running. If no book has more than half the votes, the one with the fewest is knocked out, and its votes move to each voter's next choice. This repeats until one book wins.</p></details>
+      <details><summary>Where and when do we meet?</summary><p>That's decided in the group chat.</p></details>
+      <details><summary>Can I change my vote?</summary><p>Yes, until voting closes. Your newest vote replaces the old one.</p></details>
+      <details><summary>Why do I need a name?</summary><p>So each person's suggestions and vote count once. There's no password.</p></details>
+    </div>
+    <div class="btns"><button class="primary" id="hJoin">${S.name ? "Go to the 2027 lineup" : "Join in"}</button></div>`;
+  $("hJoin").onclick = () => (S.name ? load() : viewLogin());
+  window.scrollTo(0, 0);
+}
+
+/* ---------- log in ---------- */
+function viewLogin(msg) {
+  renderNav("login");
+  showCard(); app.innerHTML = `
+    <h2>Who's reading?</h2>
+    <p class="sub">Use the same name each time, so your suggestions and votes count as yours.</p>
+    <label for="nm">Your name</label>
+    <input id="nm" autocomplete="name" maxlength="60" value="${esc(S.name)}" placeholder="First name and last initial">
+    ${typeof msg === "string" ? `<p class="msg err">${esc(msg)}</p>` : ""}
+    <div id="matchBox"></div>
+    <div class="btns"><button class="primary" id="go">Continue</button></div>
+    <p class="fine">This isn't a password, just so we know whose vote is whose. Your name is remembered on this device until you log out.</p>`;
+  $("nm").onkeydown = e => { if (e.key === "Enter") $("go").click(); };
+  $("go").onclick = async () => {
+    const typed = $("nm").value.trim().replace(/\s+/g, " ");
+    if (!typed) return viewLogin("Please enter your name.");
+    $("go").disabled = true; $("go").textContent = "Checking…";
+    let res = null;
+    try { res = await getJSON(`${SCRIPT_URL}?action=checkName&name=${encodeURIComponent(typed)}`, 10000); } catch (e) {}
+    if (res && res.ok && res.status === "known") return finishLogin(res.name);
+    if (res && res.ok && res.status === "similar" && res.name) {
+      $("go").disabled = false; $("go").textContent = "Continue";
+      $("matchBox").innerHTML = `<div class="match"><p>Did you mean <strong>${esc(res.name)}</strong>?</p>
+        <div class="btns"><button class="primary" id="mYes">Yes, I'm ${esc(res.name)}</button><button class="ghost" id="mNo">No, I'm ${esc(typed)}</button></div></div>`;
+      $("mYes").onclick = () => finishLogin(res.name);
+      $("mNo").onclick = () => finishLogin(typed);
+      return;
+    }
+    finishLogin(typed);
+  };
+}
+function finishLogin(n) {
+  S.name = n; S.loaded = false;
+  try { localStorage.setItem("wsr-name", n); } catch (e) {}
+  load();
+}
+function logout() {
+  S.name = ""; S.loaded = false;
+  try { localStorage.removeItem("wsr-name"); } catch (e) {}
+  viewWelcome();
 }
 
 /* ---------- home ---------- */
 async function load(openId) {
-  app.innerHTML = `<p class="sub">Loading…</p>`;
+  if (!S.name) return viewWelcome();
+  renderNav("lineup");
+  showCard(); app.innerHTML = `<p class="sub">Loading…</p>`;
   let data = null;
   try { data = await getJSON(`${SCRIPT_URL}?name=${encodeURIComponent(S.name)}`); } catch (e) {}
   if (!data || !data.ok) {
-    app.innerHTML = `<h2>Couldn't load</h2><p class="msg err">The club's sheet didn't respond. Check your connection and try again.</p><div class="btns"><button class="primary" id="retry">Try again</button></div>`;
+    showCard(); app.innerHTML = `<h2>Couldn't load</h2><p class="msg err">The club's sheet didn't respond. Check your connection and try again.</p><div class="btns"><button class="primary" id="retry">Try again</button></div>`;
     $("retry").onclick = () => load(openId);
     return;
   }
-  S.months = data.months;
+  S.months = data.months; S.loaded = true;
   const m = openId && S.months.find(x => x.id === openId);
   m ? openMonth(m) : viewHome();
 }
 function viewHome() {
   const list = S.months.length
     ? `<div class="months">${S.months.map(m => {
-        const inner = `<span class="mt"><span>${esc(m.title)}</span>${m.description ? `<span class="d">${esc(m.description)}</span>` : ""}</span><span class="chip c-${esc(m.status)}">${esc(statusLabel[m.status] || m.status)}</span>`;
+        const inner = `<span class="mt"><span class="top"><span>${esc(m.title)}</span><span class="chip c-${esc(m.status)}">${esc(statusLabel[m.status] || m.status)}</span></span>${m.description ? `<span class="d">${esc(m.description)}</span>` : ""}${marks(m)}</span>`;
         return m.status === "upcoming"
           ? `<div class="month soon">${inner}</div>`
           : `<button class="month" data-id="${esc(m.id)}">${inner}</button>`;
       }).join("")}</div>`
     : `<p class="empty">Nothing is planned yet. Check back soon!</p>`;
-  app.innerHTML = `<h2>The year in books</h2><p class="sub">Pick an open month to suggest books, vote, or see results.</p>${list}`;
+  showCard(); app.innerHTML = `<h2>2027 lineup</h2><p class="sub">Pick an open month to suggest books, vote, or see results.</p>${list}`;
   app.querySelectorAll("button.month").forEach(b => b.onclick = () => openMonth(S.months.find(m => m.id === b.dataset.id)));
+}
+// Small personal notes on each month card.
+function marks(m) {
+  const out = [];
+  const winner = m.status === "closed" && m.results && m.results.winner && (m.shortlist || []).find(b => b.id === m.results.winner);
+  if (winner) out.push(`<span class="mk">Winner: ${esc(winner.title)}</span>`);
+  if (m.status === "vote") out.push(m.voted ? `<span class="mk ok">✓ You voted</span>` : `<span class="mk todo">You haven't voted yet</span>`);
+  if (m.status === "closed" && m.voted) out.push(`<span class="mk ok">✓ You voted</span>`);
+  if (m.status === "suggest") {
+    if (m.mySuggested) out.push(`<span class="mk ok">✓ You suggested ${m.mySuggested} ${m.mySuggested === 1 ? "book" : "books"}</span>`);
+    out.push(`<span class="mk">${m.suggestionCount || 0} suggested so far</span>`);
+  }
+  return out.length ? `<span class="marks">${out.join("")}</span>` : "";
 }
 function openMonth(m) {
   S.month = m; S.results = []; S.link = ""; S.ranking = [];
@@ -190,9 +363,9 @@ function bindBack() { $("back").onclick = () => load(); }
 function viewSuggest(msg, isErr) {
   const m = S.month;
   const list = m.suggestions.length
-    ? `<ul class="books">${m.suggestions.map(b => `<li class="book">${bookRow(b, { extra: ` · suggested by ${esc(b.by)}`, max: m.maxPages, synopsis: true })}</li>`).join("")}</ul>`
+    ? `<ul class="books">${m.suggestions.map(b => `<li class="book">${bookRow(b, { extra: b.mine ? ` · <span class="mine">you suggested this</span>` : "", max: m.maxPages, synopsis: true })}</li>`).join("")}</ul>`
     : `<p class="empty">No suggestions yet. Be the first!</p>`;
-  app.innerHTML = `
+  showCard(); app.innerHTML = `
     ${back}
     <h2>${esc(m.title)}</h2>
     ${themeBox(m)}
@@ -283,7 +456,7 @@ async function findSynopsis(b) {
 }
 
 function viewManual(prefill, msg) {
-  app.innerHTML = `
+  showCard(); app.innerHTML = `
     ${back}
     <h2>Add a book by hand</h2>
     <p class="sub">${esc(S.month.title)}</p>
@@ -312,7 +485,7 @@ async function submitSuggestion(b) {
   try { out = await post({ action: "suggest", name: S.name, month: S.month.id, title: b.title, author: b.author, pages: b.pages, cover: b.cover, link: S.link, synopsis }); } catch (e) {}
   S.link = "";
   if (!out || !out.ok) { viewSuggest(out && out.error ? out.error : "Couldn't save that. Try again.", true); return; }
-  const note = out.duplicate ? `"${b.title}" was already suggested by ${out.by}.` : `Added "${b.title}". Thanks!`;
+  const note = out.duplicate ? `"${b.title}" has already been suggested.` : `Added "${b.title}". Thanks!`;
   await load(S.month.id);
   if (S.month && S.month.status === "suggest") viewSuggest(note, false);
 }
@@ -324,7 +497,7 @@ function viewVote(msg, isErr) {
     S.ranking = m.myRanking && m.myRanking.length === m.shortlist.length ? m.myRanking.slice() : m.shortlist.map(b => b.id);
   }
   if (!m.shortlist.length) {
-    app.innerHTML = `${back}<h2>${esc(m.title)}</h2><p class="empty">The shortlist isn't ready yet.</p>`;
+    showCard(); app.innerHTML = `${back}<h2>${esc(m.title)}</h2><p class="empty">The shortlist isn't ready yet.</p>`;
     return bindBack();
   }
   const rows = S.ranking.map((id, k) => {
@@ -335,7 +508,7 @@ function viewVote(msg, isErr) {
         <button data-k="${k}" data-d="1" aria-label="Move ${esc(b.title)} down" ${k === S.ranking.length - 1 ? "disabled" : ""}>↓</button>
       </div></li>`;
   }).join("");
-  app.innerHTML = `
+  showCard(); app.innerHTML = `
     ${back}
     <h2>${esc(m.title)}</h2>
     ${themeBox(m)}
@@ -360,7 +533,7 @@ async function sendVote() {
   let out = null;
   try { out = await post({ action: "vote", name: S.name, month: S.month.id, ranking: S.ranking }); } catch (e) {}
   if (!out || !out.ok) { viewVote(out && out.error ? out.error : "Couldn't send your vote. Try again.", true); return; }
-  app.innerHTML = `
+  showCard(); app.innerHTML = `
     <span class="stamp">VOTE RECORDED</span>
     <h2>Thanks, ${esc(S.name)}!</h2>
     <p class="sub">Your ranking for ${esc(S.month.title)} is saved. Results will show once voting closes.</p>
@@ -389,7 +562,7 @@ function viewResults() {
       <div class="track"><i style="width:${(rd.counts[id] / max * 100).toFixed(1)}%"></i></div></div>`).join("")}
       ${rd.eliminated ? `<div class="m">${esc(byId(rd.eliminated).title)} is knocked out; its votes move to each voter's next choice.</div>` : ""}</div>`;
   }).join("");
-  app.innerHTML = `
+  showCard(); app.innerHTML = `
     ${back}
     <h2>${esc(m.title)}</h2>
     <p class="sub">${m.voters} ${m.voters === 1 ? "person" : "people"} voted.</p>
@@ -400,8 +573,7 @@ function viewResults() {
 }
 
 /* ---------- start ---------- */
-renderWho();
-S.name ? load() : viewName();
+S.name ? load() : viewWelcome();
 }
 </script>
 </body>
