@@ -69,8 +69,8 @@ button.book:hover{border-color:var(--cloth)}
 .month .d{font-weight:400;font-size:13px;color:var(--muted);line-height:1.4}
 .month.soon{background:transparent;border-style:dashed;cursor:default}
 .c-upcoming{background:transparent;color:var(--muted);border:1px solid var(--line)}
-.theme{background:var(--tint);border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:15px}
-.rule{font-size:14px;font-weight:600;margin:0 0 4px;color:var(--cloth)}
+.theme{margin:0 0 14px}
+.rule{font-size:15px;font-weight:600;margin:0 0 14px;padding:10px 14px;border-radius:10px;color:var(--stamp);background:#fbe9e7;border:1.5px solid #f2c4be}
 .warn{color:var(--stamp);font-weight:600}
 details.syn{margin-top:6px;font-size:14px}
 details.syn summary{cursor:pointer;color:var(--cloth);font-weight:600;font-size:13px;padding:4px 0;list-style:none}
@@ -198,7 +198,7 @@ function viewSuggest(msg, isErr) {
     ${themeBox(m)}
     ${m.maxPages ? `<p class="rule">Please suggest books under ${m.maxPages} pages.</p>` : ""}
     <p class="sub">Suggest as many books as you like. The shortlist for voting gets picked from these.</p>
-    <label for="q">Book title, or a Goodreads or StoryGraph link</label>
+    <label for="q">Book title, or a Goodreads link</label>
     <input id="q" placeholder="e.g. Frankenstein, or paste a link">
     <div class="btns"><button class="primary" id="find">Find book</button></div>
     ${msg ? `<p class="msg ${isErr ? "err" : ""}">${esc(msg)}</p>` : ""}
