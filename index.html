@@ -65,6 +65,19 @@ button.book:hover{border-color:var(--cloth)}
 .bar span:last-child{white-space:nowrap;color:var(--muted)}
 .note{font-size:13px;color:var(--muted);margin-top:14px}
 .empty{color:var(--muted);font-style:italic}
+.month .mt{display:flex;flex-direction:column;gap:2px}
+.month .d{font-weight:400;font-size:13px;color:var(--muted);line-height:1.4}
+.month.soon{background:transparent;border-style:dashed;cursor:default}
+.c-upcoming{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.theme{background:var(--tint);border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:15px}
+.rule{font-size:14px;font-weight:600;margin:0 0 4px;color:var(--cloth)}
+.warn{color:var(--stamp);font-weight:600}
+details.syn{margin-top:6px;font-size:14px}
+details.syn summary{cursor:pointer;color:var(--cloth);font-weight:600;font-size:13px;padding:4px 0;list-style:none}
+details.syn summary::-webkit-details-marker{display:none}
+details.syn summary::before{content:"▸ ";}
+details.syn[open] summary::before{content:"▾ ";}
+details.syn p{margin:4px 0 2px;line-height:1.5}
 @media (prefers-reduced-motion:no-preference){.card{animation:in .2s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
 </style>
 </head>
@@ -104,12 +117,17 @@ function cover(url, cls = "") {
   const u = safeUrl(url);
   return u ? `<img class="${cls}" src="${esc(u)}" alt="" loading="lazy" onerror="this.outerHTML='<div class=ph></div>'">` : `<div class="ph"></div>`;
 }
-function bookRow(b, extra = "") {
-  const meta = [b.author, b.pages ? `${b.pages} pages` : ""].filter(Boolean).map(esc).join(" · ");
+// opts: { extra: html after the meta line, max: page limit to flag, synopsis: show the collapsible synopsis }
+function bookRow(b, opts = {}) {
+  const over = opts.max && b.pages && +b.pages > opts.max;
+  const pages = b.pages ? (over ? `<span class="warn">${esc(b.pages)} pages (over ${opts.max})</span>` : `${esc(b.pages)} pages`) : "";
+  const meta = [esc(b.author || ""), pages].filter(Boolean).join(" · ");
   const link = safeUrl(b.link) ? ` · <a href="${esc(b.link)}" target="_blank" rel="noopener">reviews</a>` : "";
-  return `${cover(b.cover)}<div class="info"><div class="t">${esc(b.title)}</div><div class="m">${meta}${link}${extra}</div></div>`;
+  const syn = opts.synopsis && b.synopsis ? `<details class="syn"><summary>Synopsis</summary><p>${esc(b.synopsis)}</p></details>` : "";
+  return `${cover(b.cover)}<div class="info"><div class="t">${esc(b.title)}</div><div class="m">${meta}${link}${opts.extra || ""}</div>${syn}</div>`;
 }
-const statusLabel = { suggest: "Suggestions open", vote: "Voting open", closed: "Results" };
+const themeBox = m => m.description ? `<div class="theme">${esc(m.description)}</div>` : "";
+const statusLabel = { suggest: "Suggestions open", vote: "Voting open", closed: "Results", upcoming: "Coming soon" };
 
 /* ---------- name ---------- */
 function renderWho() {
@@ -149,10 +167,15 @@ async function load(openId) {
 }
 function viewHome() {
   const list = S.months.length
-    ? `<div class="months">${S.months.map(m => `<button class="month" data-id="${esc(m.id)}"><span>${esc(m.title)}</span><span class="chip c-${esc(m.status)}">${esc(statusLabel[m.status] || m.status)}</span></button>`).join("")}</div>`
-    : `<p class="empty">Nothing is open right now. Check back soon!</p>`;
-  app.innerHTML = `<h2>What's open</h2><p class="sub">Pick a month to suggest books, vote, or see results.</p>${list}`;
-  app.querySelectorAll(".month").forEach(b => b.onclick = () => openMonth(S.months.find(m => m.id === b.dataset.id)));
+    ? `<div class="months">${S.months.map(m => {
+        const inner = `<span class="mt"><span>${esc(m.title)}</span>${m.description ? `<span class="d">${esc(m.description)}</span>` : ""}</span><span class="chip c-${esc(m.status)}">${esc(statusLabel[m.status] || m.status)}</span>`;
+        return m.status === "upcoming"
+          ? `<div class="month soon">${inner}</div>`
+          : `<button class="month" data-id="${esc(m.id)}">${inner}</button>`;
+      }).join("")}</div>`
+    : `<p class="empty">Nothing is planned yet. Check back soon!</p>`;
+  app.innerHTML = `<h2>The year in books</h2><p class="sub">Pick an open month to suggest books, vote, or see results.</p>${list}`;
+  app.querySelectorAll("button.month").forEach(b => b.onclick = () => openMonth(S.months.find(m => m.id === b.dataset.id)));
 }
 function openMonth(m) {
   S.month = m; S.results = []; S.link = ""; S.ranking = [];
@@ -167,11 +190,13 @@ function bindBack() { $("back").onclick = () => load(); }
 function viewSuggest(msg, isErr) {
   const m = S.month;
   const list = m.suggestions.length
-    ? `<ul class="books">${m.suggestions.map(b => `<li class="book">${bookRow(b, ` · suggested by ${esc(b.by)}`)}</li>`).join("")}</ul>`
+    ? `<ul class="books">${m.suggestions.map(b => `<li class="book">${bookRow(b, { extra: ` · suggested by ${esc(b.by)}`, max: m.maxPages, synopsis: true })}</li>`).join("")}</ul>`
     : `<p class="empty">No suggestions yet. Be the first!</p>`;
   app.innerHTML = `
     ${back}
     <h2>${esc(m.title)}</h2>
+    ${themeBox(m)}
+    ${m.maxPages ? `<p class="rule">Please suggest books under ${m.maxPages} pages.</p>` : ""}
     <p class="sub">Suggest as many books as you like. The shortlist for voting gets picked from these.</p>
     <label for="q">Book title, or a Goodreads or StoryGraph link</label>
     <input id="q" placeholder="e.g. Frankenstein, or paste a link">
@@ -212,16 +237,17 @@ async function find() {
   S.results = res;
   found.innerHTML = `
     <h3>${res.length ? "Tap the right one" : "No matches found"}</h3>
-    ${res.length ? `<div class="books">${res.map((b, i) => `<button class="book" data-i="${i}">${bookRow(b)}</button>`).join("")}</div>` : ""}
+    ${res.length ? `<div class="books">${res.map((b, i) => `<button class="book" data-i="${i}">${bookRow(b, { max: S.month.maxPages })}</button>`).join("")}</div>` : ""}
+    ${res.length && S.month.maxPages ? `<p class="note">Page counts vary by edition. If the one you'd read is under ${S.month.maxPages} pages, go ahead.</p>` : ""}
     <button class="link" id="manual">${res.length ? "Not here? Add it by hand" : "Add it by hand"}</button>`;
   found.querySelectorAll("button.book").forEach(b => b.onclick = () => submitSuggestion(S.results[+b.dataset.i]));
   $("manual").onclick = () => viewManual(p.query);
 }
 
 async function searchOpenLibrary(q) {
-  const d = await getJSON(`https://openlibrary.org/search.json?q=${encodeURIComponent(q)}&limit=6&fields=title,author_name,number_of_pages_median,cover_i`, 10000);
+  const d = await getJSON(`https://openlibrary.org/search.json?q=${encodeURIComponent(q)}&limit=6&fields=key,title,author_name,number_of_pages_median,cover_i`, 10000);
   return (d.docs || []).map(x => ({
-    title: x.title, author: (x.author_name || []).slice(0, 2).join(", "),
+    key: x.key, title: x.title, author: (x.author_name || []).slice(0, 2).join(", "),
     pages: x.number_of_pages_median || "",
     cover: x.cover_i ? `https://covers.openlibrary.org/b/id/${x.cover_i}-M.jpg?default=false` : ""
   }));
@@ -231,8 +257,29 @@ async function searchGoogle(q) {
   return (d.items || []).map(x => {
     const v = x.volumeInfo || {};
     return { title: v.title + (v.subtitle ? `: ${v.subtitle}` : ""), author: (v.authors || []).slice(0, 2).join(", "),
-      pages: v.pageCount || "", cover: ((v.imageLinks || {}).thumbnail || "").replace(/^http:/, "https:") };
+      pages: v.pageCount || "", cover: ((v.imageLinks || {}).thumbnail || "").replace(/^http:/, "https:"),
+      synopsis: v.description || "" };
   });
+}
+
+// Fetches a description for the chosen book. If nothing comes back, the Apps Script tries again.
+async function findSynopsis(b) {
+  if (b.synopsis) return b.synopsis;
+  try {
+    if (b.key && /^\/works\/OL\w+$/.test(b.key)) {
+      const w = await getJSON(`https://openlibrary.org${b.key}.json`, 6000);
+      const d = w.description && typeof w.description === "object" ? w.description.value : w.description;
+      if (d) return d;
+    }
+  } catch (e) {}
+  try {
+    const first = (b.author || "").split(",")[0].trim();
+    const q = `intitle:${b.title}${first ? ` inauthor:${first}` : ""}`;
+    const g = await getJSON(`https://www.googleapis.com/books/v1/volumes?maxResults=1&q=${encodeURIComponent(q)}`, 6000);
+    const d = g.items && g.items[0] && g.items[0].volumeInfo.description;
+    if (d) return d;
+  } catch (e) {}
+  return "";
 }
 
 function viewManual(prefill, msg) {
@@ -258,8 +305,11 @@ function viewManual(prefill, msg) {
 
 async function submitSuggestion(b) {
   app.querySelectorAll("button").forEach(x => x.disabled = true);
+  const found = $("found");
+  if (found) found.insertAdjacentHTML("afterbegin", `<p class="msg">Saving "${esc(b.title)}"…</p>`);
+  const synopsis = await findSynopsis(b);
   let out = null;
-  try { out = await post({ action: "suggest", name: S.name, month: S.month.id, title: b.title, author: b.author, pages: b.pages, cover: b.cover, link: S.link }); } catch (e) {}
+  try { out = await post({ action: "suggest", name: S.name, month: S.month.id, title: b.title, author: b.author, pages: b.pages, cover: b.cover, link: S.link, synopsis }); } catch (e) {}
   S.link = "";
   if (!out || !out.ok) { viewSuggest(out && out.error ? out.error : "Couldn't save that. Try again.", true); return; }
   const note = out.duplicate ? `"${b.title}" was already suggested by ${out.by}.` : `Added "${b.title}". Thanks!`;
@@ -279,7 +329,7 @@ function viewVote(msg, isErr) {
   }
   const rows = S.ranking.map((id, k) => {
     const b = m.shortlist.find(x => x.id === id);
-    return `<li class="book"><span class="num">${k + 1}</span>${bookRow(b)}
+    return `<li class="book"><span class="num">${k + 1}</span>${bookRow(b, { synopsis: true })}
       <div class="arrows">
         <button data-k="${k}" data-d="-1" aria-label="Move ${esc(b.title)} up" ${k === 0 ? "disabled" : ""}>↑</button>
         <button data-k="${k}" data-d="1" aria-label="Move ${esc(b.title)} down" ${k === S.ranking.length - 1 ? "disabled" : ""}>↓</button>
@@ -288,7 +338,8 @@ function viewVote(msg, isErr) {
   app.innerHTML = `
     ${back}
     <h2>${esc(m.title)}</h2>
-    <p class="sub">Put every book in order, your favourite at the top. ${m.myRanking ? "You've already voted: sending again replaces your old vote." : ""}</p>
+    ${themeBox(m)}
+    <p class="sub">Put every book in order, your favourite at the top. Tap "Synopsis" under a book to read what it's about. ${m.myRanking ? "You've already voted: sending again replaces your old vote." : ""}</p>
     <ol class="books rank">${rows}</ol>
     ${msg ? `<p class="msg ${isErr ? "err" : ""}">${esc(msg)}</p>` : ""}
     <div class="btns"><button class="primary" id="send">${m.myRanking ? "Update my vote" : "Send my vote"}</button></div>
